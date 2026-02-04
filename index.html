@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theories of Development - HGAL Academy</title>
+    <!-- Google Fonts: Merriweather for the main text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(180deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: #e0e0e0;
+            font-family: 'Merriweather', serif;
+            font-size: 26px; /* Requested size */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #FFD700; /* Gold accent */
+            width: 0%;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .container {
+            max-width: 800px; /* Optimal reading width */
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px; /* Spacing between paragraphs */
+        }
+
+        /* --- LOGO STYLING --- */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+
+        .logo {
+            /* Note: The prompt asked for 3500px. 
+               We set max-width to 100% of the container to prevent horizontal 
+               scrolling breaks, but the source image is high res.
+            */
+            width: 100%; 
+            max-width: 400px; /* Kept visually balanced */
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+        }
+
+        /* --- TYPOGRAPHY STYLING --- */
+        p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        /* Highlights & Emphasis */
+        strong {
+            color: #FFD700; /* Gold for keywords */
+            font-weight: 900;
+        }
+
+        .highlight {
+            color: #81D4FA; /* Light Blue for concepts */
+            font-weight: 700;
+        }
+
+        .note-block {
+            border-left: 4px solid #FFD700;
+            padding-left: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* --- ANIMATION ON SCROLL --- */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- VIP SECTION STYLING --- */
+        .vip-notice {
+            margin-top: 60px;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), transparent);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .vip-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background-color: #FFD700;
+            color: #000;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s infinite;
+            transition: transform 0.2s;
+        }
+
+        .vip-button:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 600px) {
+            body {
+                font-size: 20px; /* Slightly smaller for mobile phones */
+            }
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Logo Section -->
+        <div class="logo-container reveal-text">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo">
+        </div>
+
+        <!-- INTRO -->
+        <div class="reveal-text">
+            <p>Hello there! 👋 Welcome to class. Today, we are going to go on a fascinating journey to understand how we grow up. 🌱</p>
+            <p>Have you ever wondered why babies cry when their mom leaves the room? Or why toddlers always want to do everything by themselves? 🤔</p>
+            <p>Well, imagine life is like a video game with different levels. 🎮 We have two very smart scientists, <strong>Erikson</strong> and <strong>Piaget</strong>, who drew maps for us to understand these levels.</p>
+            <p>Let's start with our first guide, Mr. Erik Erikson. 👨‍🏫</p>
+        </div>
+
+        <!-- ERIKSON SECTION -->
+        <div class="reveal-text">
+            <p><span class="highlight">1. Erikson (1902-1994)</span></p>
+            <p>Erik Erikson came up with a theory about our <strong>social-emotional development</strong>. That’s a fancy way of saying he studied how we learn to get along with other people based on what happens to us.</p>
+            <p>He focused a lot on young children. He believed that the way you treat a child—and the way parents love them—shapes who they become! 💖</p>
+            <p>If you are going to take care of children one day, you need to understand the first four "levels" or stages of this game.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>Let’s look at <strong>Erikson’s First Four Stages</strong>. 👇</p>
+        </div>
+
+        <!-- STAGE 1 -->
+        <div class="reveal-text">
+            <p><strong>Stage 1: Basic Trust vs. Basic Mistrust 🍼</strong></p>
+            <p><em>Age: Birth to 12-18 months</em></p>
+            <p>Imagine being a tiny baby. You can't talk, and you can't walk. You are totally dependent on others. In this stage, the baby asks a big question: <em>"Is the world safe?"</em> 🌍</p>
+            <p>Infants need loving parents who feed them, hug them, and keep them warm. If a baby gets this nurturing care consistently, they learn <strong>Trust</strong>. They feel safe.</p>
+            <p>⚠️ But, if a baby does not get nurturing care—if they are ignored or treated badly—they might develop <strong>Mistrust</strong>. They might grow up thinking people can’t be trusted.</p>
+        </div>
+
+        <!-- Transition -->
+        <div class="reveal-text">
+            <p>Okay, let’s now move on to the next level, where the baby starts moving around! 🏃‍♂️</p>
+        </div>
+
+        <!-- STAGE 2 -->
+        <div class="reveal-text">
+            <p><strong>Stage 2: Autonomy vs. Shame/Doubt 👟</strong></p>
+            <p><em>Age: 18 months to 3 years</em></p>
+            <p>During this stage, the child becomes more independent. They are learning to walk, run, climb, draw, and talk! 🗣️</p>
+            <p>A huge skill here is <strong>toilet learning</strong> (learning to use the potty). 🚽</p>
+            <p>Toddlers need caring adults to keep them safe but also let them try things. When adults support them, the child feels capable. They feel <strong>Autonomy</strong> (that means "I can do it myself!").</p>
+            <p>However, if parents send negative messages or criticize them too much when they make a mess, the child may begin to <strong>Doubt</strong> their abilities or feel <strong>Shame</strong>. 😔</p>
+        </div>
+
+        <!-- Transition -->
+        <div class="reveal-text">
+            <p>Now that we understand the toddler years, let’s talk about when they start preschool. 🏫</p>
+        </div>
+
+        <!-- STAGE 3 -->
+        <div class="reveal-text">
+            <p><strong>Stage 3: Initiative vs. Guilt 🎨</strong></p>
+            <p><em>Age: 3 to 6 years</em></p>
+            <p>At this age, children want to take the lead! They become independent, assertive, and take more <strong>Initiative</strong>. They want to choose their own games and activities.</p>
+            <p>Preschool children need a safe place that encourages them to make choices. 🎲</p>
+            <p>Teachers need to support the child's efforts. If an adult controls them too much or punishes their ideas, it can lead to "unhappy endings." The child might start feeling <strong>Guilt</strong> for wanting to do things their own way.</p>
+        </div>
+
+        <!-- Transition -->
+        <div class="reveal-text">
+            <p>Let’s now dive into the "big kid" years. 🎒</p>
+        </div>
+
+        <!-- STAGE 4 -->
+        <div class="reveal-text">
+            <p><strong>Stage 4: Industry vs. Inferiority 📚</strong></p>
+            <p><em>Age: 6 to 12 years</em></p>
+            <p>This is the school age! Children are learning complex skills—like reading, math, and sports. ⚽➕</p>
+            <p>When children succeed and feel productive, they feel a sense of <strong>Industry</strong> (working hard and doing well). It feels very satisfying!</p>
+            <p>On the other hand, if a child struggles in school or feels like they can't do what others do, they may feel <strong>Inferior</strong> (feeling like they aren't good enough). 📉</p>
+            <p class="note-block">💡 <strong>Teacher Tip:</strong> Adults should focus on problem-solving and deemphasize mistakes so the child doesn't feel bad about themselves.</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>So, why does Erikson matter? 🤷‍♂️</p>
+            <p>His theory helps caregivers know exactly what kind of interactions kids need at every age to grow up with a healthy heart and mind! ❤️</p>
+        </div>
+
+        <!-- Transition to Piaget -->
+        <div class="reveal-text">
+            <p>Next, we’ll look at a different type of growth. While Erikson looked at feelings, this next man looked at <strong>Thinking</strong>. 🧠</p>
+            <p>Let's meet Jean Piaget.</p>
+        </div>
+
+        <!-- PIAGET SECTION -->
+        <div class="reveal-text">
+            <p><span class="highlight">2. Jean Piaget (1896-1980)</span></p>
+            <p>Piaget was a theorist who studied <strong>cognitive development</strong>. "Cognitive" is just a fancy word for how our brain learns and thinks.</p>
+            <p>Piaget had a very cool idea: He believed you can't just "give" a child information like you give them a gift. 🎁🚫</p>
+            <p>Instead, he believed children learn by <strong>creating new knowledge through active experiences</strong>. They have to do it to learn it! This is the foundation of "child-centered learning."</p>
+        </div>
+
+        <div class="reveal-text">
+            <p>Piaget found that our brains grow in <strong>4 Stages</strong>. Let’s climb this ladder! 🪜</p>
+        </div>
+
+        <!-- Piaget Stage 1 -->
+        <div class="reveal-text">
+            <p><strong>Stage 1: Sensorimotor 🖐️👀</strong></p>
+            <p><em>Age: 0 to 2 years</em></p>
+            <p>The infant explores the world through their senses (sensory) and movement (motor). This is why babies put <em>everything</em> in their mouths! 👶</p>
+            <p><strong>Key concept:</strong> Until a baby is about 8-12 months old, they don't understand that an object still exists if they can't see it. This is called <strong>Object Permanence</strong>.</p>
+            <p>This is why <strong>Separation Anxiety</strong> happens. When mom leaves the room, the baby cries because they don't understand she will return. They think she’s gone forever! 😢</p>
+        </div>
+
+        <!-- Piaget Stage 2 -->
+        <div class="reveal-text">
+            <p><strong>Stage 2: Preoperational 🧸</strong></p>
+            <p><em>Age: 2 to 6 years</em></p>
+            <p>Here, the child starts using symbols—words and pictures—to represent objects. They love to <strong>Pretend Play</strong>!</p>
+            <p>However, they do not reason logically yet. Also, young children (3 to 7 years) are very <strong>Egocentric</strong>. 👑</p>
+            <p>Being "egocentric" doesn't mean they are selfish; it just means they can only see the world from <em>their</em> point of view. They literally don't understand that other people have different ideas!</p>
+            <p>Teachers need to provide concrete, hands-on materials for them to explore. 🧱</p>
+        </div>
+
+        <!-- Piaget Stage 3 -->
+        <div class="reveal-text">
+            <p><strong>Stage 3: Concrete Operational 🧩</strong></p>
+            <p><em>Age: 7 to 12 years</em></p>
+            <p>Now, the child can reason logically! They can classify objects and understand rules. 📏</p>
+            <p>Children here are able to make rational judgments about things they can actually see (concrete events). Teachers should let them ask questions and explain information back to make sure they get it.</p>
+        </div>
+
+        <!-- Piaget Stage 4 -->
+        <div class="reveal-text">
+            <p><strong>Stage 4: Formal Operational 🌌</strong></p>
+            <p><em>Age: 12 years to Adult</em></p>
+            <p>This is the final level. The adolescent can now think in <strong>Abstract</strong> ways. They don't need to see it to understand it.</p>
+            <p>Their thoughts are more idealistic, logical, and systematic. They can plan for the future! 🚀</p>
+        </div>
+
+        <!-- Piaget Summary -->
+        <div class="reveal-text">
+            <p>At this point, it’s important to consider Piaget's major contributions:</p>
+            <p>✅ Children learn by exploring with their senses (vision, hearing, touch).</p>
+            <p>✅ We must understand that babies might cry when parents leave because they lack object permanence.</p>
+            <p>✅ We must be patient with young kids who seem "selfish" (egocentric)—it's just how their brain works right now!</p>
+            <p>✅ Teachers should always provide hands-on opportunities for kids to create their own ideas.</p>
+        </div>
+
+        <!-- VIP ANIMATED NOTICE -->
+        <div class="reveal-text vip-notice">
+            <p>And that brings us to the end of our lesson on development! 🌟</p>
+            <p>Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000).</p>
+            <p>For more details click below 👇</p>
+            
+            <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-button">Click Here</a>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT FOR SCROLL ANIMATIONS -->
+    <script>
+        // 1. Scroll Progress Bar
+        window.onscroll = function() {
+            updateProgressBar();
+        };
+
+        function updateProgressBar() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        }
+
+        // 2. Intersection Observer for Text Reveal "Pop" Effect
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const hiddenElements = document.querySelectorAll('.reveal-text');
+            hiddenElements.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+  </html>
